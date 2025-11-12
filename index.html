@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Resume Website</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="main.js"></script>
+    <nav>
+    <div class="nav-container">
+        <ul class="nav-links">
+            <li class="nav-item"><a href="#home">Home</a></li>
+            <li class="nav-item"><a href="#about">About</a></li>
+            <li class="nav-item"><a href="#projects">Projects</a></li>
+            <li class="nav-item"><a href="#contact">Get in Touch</a></li>
+            <!-- 其他自己想加的區塊 -->
+        </ul>
+    </div>
+    </nav>
+
+    <section id="home">
+		<h1>Hi, 我是  郭宇璇</h1>
+		<!-- 一些關於自己的標籤 -->
+		<p>國立陽明交通大學  傳播與科技學系碩士班</p>
+    </section>
+
+    <section id="about">
+    <div class="about-me">
+        <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
+        <div>
+            <h2>About Me</h2>
+            <p>我是郭宇璇，陽明交大傳科所、政大新聞系畢業。<br>
+               關心科技、性別、教育議題。</p>
+        </div>
+    </div>
+    </section>
+
+    <section id="about">
+		<!-- About Me -->
+    <div class="tech-stack">
+        <h2>Tech Stack</h2>
+        <div class="tech-icons">
+            <img src="html.png" alt="HTML" class="tech-icon">
+            <img src="css.png" alt="CSS" class="tech-icon">
+            <img src="javascript.png" alt="JavaScript" class="tech-icon">
+            <img src="python.png" alt="Python" class="tech-icon">
+            <!-- 其他自己會的技術 -->
+        </div>
+    </div>
+    </section>
+
+    <section id="about">
+		<!-- About Me -->
+		<!-- Tech Stack -->
+		<div class="timeline">
+        <h2>Timeline</h2>
+        <ul>
+            <li><strong>1992：</strong>交大校園網路策進會 CCCA（SDC 前身）成立</li>
+            <li><strong>2009：</strong>因資訊技術普及校計中設備完善，CCCA 功成身退並宣布結束社團</li>
+            <li><strong>2010：</strong>NBA（NCTU 網路福利社）正式成立，主打技術交流、開源、創新精神</li>
+            <li><strong>2022：</strong>社團更名為「SDC 軟體開發社」，並繼承 CCCA/NBA 歷史與文件</li>
+            <li><strong>2024：</strong>SDC 正式成立</li>
+            <!-- 自己的經歷 -->
+        </ul>
+    </div>
+    </section>
+
+      <section id="projects">
+      <h2>Projects</h2>
+      <div class="project-list">
+          <div class="project-item">
+              <h3>Full Stack Intro.</h3>
+              <p>從零開始認識前後端開發！從環境設定、HTML、CSS、JavaScript 等基礎打好地基，並逐步學習版面切版、網頁動態效果實作，讓大家都能獨立完成屬於自己、能「動起來」的互動式履歷網站。</p>
+              <p>Created on 2025/09/22</p>
+          </div>
+          <div class="project-item">
+              <h3>Full Stack Advanced</h3>
+              <p>這門課會透過實作任務管理工具，熟悉 React 的開發生態系，了解前端的實作細節。下學期則會延續專案，完成 Golang 後端，學習完整的前後端開發。</p>
+              <p>Created on 2025/08/29</p>
+          </div>
+          <div class="project-item">
+              <h3>Core System</h3>
+              <p>一站式完成大部分行政操作，不必在表單、試算表和群組訊息間來回切換。<br>
+                  從真實需求出發，逐步迭代。<br>
+                  讓行政變簡單，把時間留給更有價值的活動與交流。</p>
+              <p>Created on 2025/05/29</p>
+          </div>
+          <div class="project-item">
+              <h3>Clustron</h3>
+              <p>Clustron 是一個計算機叢集與異質計算管理的可視化解決方案，結合實驗室與課程的實務需求，提供一個可實際運作的解決方案。</p>
+              <p>Created on 2025/04/16</p>
+          </div>
+      </div>
+
+      <div class="project-list">
+    <div class="project-item" data-url="https://github.com/NYCU-SDC/full-stack-intro-frontend">
+        <!-- ... -->
+    </div>
+    <div class="project-item" data-url="https://github.com/NYCU-SDC/full-stack-advanced-frontend">
+        <!-- ... -->
+    </div>
+    <div class="project-item" data-url="https://github.com/NYCU-SDC/core-system-frontend">
+        <!-- ... -->
+    </div>
+    <div class="project-item" data-url="https://github.com/NYCU-SDC/clustron-frontend">
+        <!-- ... -->
+    </div>
+</div>
+  </section>
+
+<section id="contact">
+    <h2>Get in Touch</h2>
+    <div class="contact-form">
+        <input type="text" placeholder="Please enter your name">
+        <input type="email" placeholder="Please enter your email">
+        <textarea placeholder="Please enter your message"></textarea>
+    </div>
+</section>
+
+</body>
+</html>
