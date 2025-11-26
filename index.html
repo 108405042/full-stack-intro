@@ -14,6 +14,7 @@
           <li class="nav-item"><a href="#home">Home</a></li>
           <li class="nav-item"><a href="#about">About</a></li>
           <li class="nav-item"><a href="#projects">Projects</a></li>
+          <li class="nav-item"><a href="#articles">Articles</a></li>
           <li class="nav-item"><a href="#contact">Get in Touch</a></li>
           <!-- 其他自己想加的區塊 -->
         </ul>
@@ -29,7 +30,7 @@
     </section>
 
     <section id="about">
-      <div class="about-me">
+      <div class="about-me fade-in-section">
         <img src="profile.jpg" alt="Profile Picture" class="profile-pic" />
         <div>
           <h2>About Me</h2>
@@ -39,11 +40,7 @@
           </p>
         </div>
       </div>
-    </section>
-
-    <section id="about">
-      <!-- About Me -->
-      <div class="tech-stack">
+      <div class="tech-stack fade-in-section">
         <h2>Tech Stack</h2>
         <div class="tech-icons-wrapper">
           <div class="tech-icons">
@@ -74,12 +71,7 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section id="about">
-      <!-- About Me -->
-      <!-- Tech Stack -->
-      <div class="timeline">
+      <div class="timeline fade-in-section">
         <h2>Timeline</h2>
         <ul>
           <li>
@@ -108,6 +100,27 @@
         <button id="project-search-btn">🔎</button>
       </div>
       <div class="project-list"></div>
+    </section>
+
+    <section id="articles">
+      <!-- About Me -->
+      <!-- Tech Stack -->
+      <div class="articles">
+        <h2>Articles</h2>
+        <ul>
+          <li>
+            <strong>2025/7 - Present：</strong>工業技術研究院
+            產業科技國際策略發展所實習生
+          </li>
+          <li>
+            <strong>2023/9 - Present：</strong>國立陽明交通大學
+            國科會計畫研究助理
+          </li>
+          <li><strong>2023/7 - Present：</strong>《遠見雜誌》科技組外稿記者</li>
+          <li><strong>2021/8 - Present：</strong>卓越新聞獎基金會 特約記者</li>
+          <li><strong>2023/7 - 2024/2：</strong>邊邊女力協會 實習社群編輯</li>
+        </ul>
+      </div>
     </section>
 
     <section id="contact">
@@ -170,12 +183,30 @@
           </svg>
         </a>
       </div>
-      <div class="contact-form">
-        <input type="text" placeholder="Please enter your name" />
-        <input type="email" placeholder="Please enter your email" />
-        <textarea placeholder="Please enter your message"></textarea>
+      <form
+        class="contact-form"
+        action="https://formspree.io/f/mpwevwva"
+        method="POST"
+      >
+        <input
+          type="text"
+          name="name"
+          placeholder="Please enter your name"
+          required
+        />
+        <input
+          type="email"
+          name="_replyto"
+          placeholder="Please enter your email"
+          required
+        />
+        <textarea
+          name="message"
+          placeholder="Please enter your message"
+          required
+        ></textarea>
         <button type="submit">Send Message</button>
-      </div>
+      </form>
     </section>
     <script src="main.js"></script>
   </body>
