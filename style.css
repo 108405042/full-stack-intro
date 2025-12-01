@@ -5,12 +5,12 @@
 
 .nav-links {
 	  display: flex;
-	  list-style: none;  /* 移除項目預設樣式 */
+	  list-style: none;  
     gap: 50px;
 }
 
 .nav-item a {
-    text-decoration: none;  /* 移除文字預設樣式 */
+    text-decoration: none;  
     color: rgb(104, 79, 11);
     font-size: 18px;
     font-weight: bold;
@@ -22,10 +22,10 @@
 
 nav {
     background-color: rgb(240, 237, 230);
-    position: fixed;  /* 固定位置 */
+    position: fixed;  
     width: 100%;
     height: 70px;
-    z-index: 1000;  /* 數字越大在越上方 */
+    z-index: 1000;  
     display: flex;
     align-items: center;
     justify-content: center;
@@ -70,13 +70,15 @@ html {
 }
 
 #home {
-    text-align: center;  /* 文字水平置中 */
+    text-align: center;
     display: flex;
     flex-direction: column;
-    justify-content: center;  /* 垂直置中 */
-    height: 100vh;  /* 佔滿整個畫面 */
+    justify-content: center;
+    height: 100vh;
     background-color: rgb(240, 237, 230);
+    animation: bgBreathing 4s ease-in-out infinite;
 }
+
 
 #home h1 {
     font-size: 75px;
@@ -186,7 +188,7 @@ html {
 
 /* Timeline 圓圈 + / -（移到左側） */
 .timeline-cards .card::after {
-    content: "+";
+    content: "＋";
     position: absolute;
     top: 50%;
     left: -40px; /* 讓圓圈半疊在咖啡色邊線旁邊 */
@@ -212,7 +214,7 @@ html {
 
 /* 展開後變成 “−” */
 .timeline-cards .card.expanded::after {
-    content: "-";
+    content: "－";
     opacity: 0.8;
     background-color: rgba(108, 80, 29, 0.18);
 }
@@ -226,7 +228,7 @@ html {
 .timeline-cards .card p {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.4s ease, opacity 0.4s ease;
+    transition: max-height 0.7s ease, opacity 0.7s ease;
     opacity: 0;
 }
 
@@ -424,40 +426,49 @@ html {
   margin-bottom: 4px;
 }
 
+
+
 .paper-abstract {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-height 0.45s ease, opacity 0.45s ease;
-  line-height: 1.8;
-  color: #444;
-  margin-bottom: 0;           /* 收起時不要留空白 */
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.7s ease,
+                opacity 0.7s ease,
+                margin-bottom 0.7s ease; 
+    margin-top: 2px;
+    margin-bottom: 0;
 }
 
 .paper-card.expanded .paper-abstract {
   max-height: 600px;
   opacity: 1;
-  margin-bottom: 12px;        /* 展開時再加底部間距 */
+  margin-bottom: 12px;     
 }
 
 
 .paper-link {
-  display: none;              /* 收起時不佔版面 */
-  margin-top: 5px;
-  color: rgb(108, 80, 29);
-  font-weight: bold;
+    color: rgb(108, 80, 29);
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    margin-top: 0;
+    transition: 
+        max-height 0.7s ease,
+        opacity 0.7s ease,
+        margin-top 0.7s ease;  /* 避免突然跳動 */
 }
 
 .paper-card.expanded .paper-link {
-  display: inline-block;      /* 展開時才出現 */
+  opacity: 1;
+  max-height: 50px; /* 足夠容納超連結高度 */
 }
 
 .paper-card::after {
-    content: "+";
+    content: "＋";
     position: absolute;
-    bottom: 14px;   /* 調整距底距右的位置 */
+    bottom: 14px;  
     right: 18px;
-    transform: none; /* 移除原本的置中位移 */
+    transform: none; 
 
     width: 26px;
     height: 26px;
@@ -478,7 +489,7 @@ html {
 }
 
 .paper-card.expanded::after {
-    content: "-";
+    content: "－";
     opacity: 0.8;
     background-color: rgba(108, 80, 29, 0.12);
 }
@@ -691,5 +702,34 @@ footer {
 .social-links svg {
     width: 24px;
     height: 24px;
+}
+
+/* 展開時：往下旋轉（+ → −） */
+@keyframes rotateDown {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(180deg); }
+}
+
+/* 收合時：往上旋轉（− → +） */
+@keyframes rotateUp {
+    from { transform: rotate(180deg); }
+    to   { transform: rotate(0deg); }
+}
+
+/* 展開時 往下旋轉 */
+.timeline-cards .card.expanded::after,
+.paper-card.expanded::after {
+    animation: rotateDown 0.7s ease forwards;
+}
+
+/* 收合時 往上旋轉 */
+.timeline-cards .card:not(.expanded)::after,
+.paper-card:not(.expanded)::after {
+    animation: rotateUp 0.7s ease forwards;
+}
+@keyframes bgBreathing {
+    0%   { background-color: rgb(240, 237, 230); }
+    50%  { background-color: rgb(210, 200, 185); } 
+    100% { background-color: rgb(240, 237, 230); }
 }
 
