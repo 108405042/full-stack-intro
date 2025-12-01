@@ -1,6 +1,7 @@
 * {
   margin: 0;
-  padding: 0;}
+  padding: 0;
+}
 
 .nav-links {
 	  display: flex;
@@ -13,18 +14,17 @@
     color: rgb(104, 79, 11);
     font-size: 18px;
     font-weight: bold;
-    background-color: rgb(240, 237, 230);
-    padding: 10px 15px;
+    padding: 10px 25px;
     border-radius: 5px;                      
     display: block;
-    padding-bottom: 5px;
+    padding-bottom: 10px;
 }
 
 nav {
-	background-color: white;
+    background-color: rgb(240, 237, 230);
     position: fixed;  /* 固定位置 */
     width: 100%;
-    height: 60px;
+    height: 70px;
     z-index: 1000;  /* 數字越大在越上方 */
     display: flex;
     align-items: center;
@@ -33,6 +33,7 @@ nav {
 
 .nav-item a:hover {
     color: gray;
+    background-color: white;
     transition: color 0.3s;
 
 }
@@ -74,6 +75,7 @@ html {
     flex-direction: column;
     justify-content: center;  /* 垂直置中 */
     height: 100vh;  /* 佔滿整個畫面 */
+    background-color: rgb(240, 237, 230);
 }
 
 #home h1 {
@@ -86,11 +88,11 @@ html {
 }
 
 #about {
-    padding: 180px;
+    padding: 120px;
 }
 
-#articles {
-    padding: 180px;
+#papers {
+    padding: 120px;
 }
 
 .profile-pic {
@@ -161,10 +163,101 @@ html {
 }
 
 .timeline {
-    margin-top: 300px;
+    margin-top: 100px;
 }
 
-.articles {
+.timeline-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.timeline-cards .card {
+  padding: 22px 25px;
+  border-radius: 12px;
+  border-left: 6px solid rgb(108, 80, 29);
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.07);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;  /* 讓偽元素定位用 */
+  cursor: pointer;
+}
+
+
+/* Timeline 圓圈 + / -（移到左側） */
+.timeline-cards .card::after {
+    content: "+";
+    position: absolute;
+    top: 50%;
+    left: -40px; /* 讓圓圈半疊在咖啡色邊線旁邊 */
+    transform: translateY(-50%);
+
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: rgba(108, 80, 29, 0.12);
+    color: rgb(108, 80, 29);
+    font-size: 18px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.25s ease,
+                opacity 0.25s ease,
+                background-color 0.25s ease;
+    opacity: 0.9;
+}
+
+/* 展開後變成 “−” */
+.timeline-cards .card.expanded::after {
+    content: "-";
+    opacity: 0.8;
+    background-color: rgba(108, 80, 29, 0.18);
+}
+
+
+.timeline-cards .card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.timeline-cards .card p {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+    opacity: 0;
+}
+
+/* 展開狀態 */
+.timeline-cards .card.expanded p {
+    max-height: 600px;
+    opacity: 1;
+}
+
+
+.timeline-cards .card h3 {
+  margin-bottom: 8px;
+}
+
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-header h3 {
+    margin: 0;
+}
+
+.card-header .date {
+    font-weight: bold;
+    white-space: nowrap; /* 避免換行 */
+}
+
+.papers {
     font-size: 18px;
     line-height: 2;
     margin-bottom: 20px;
@@ -172,7 +265,9 @@ html {
 }
 
 #projects {
-    padding: 80px;
+    padding: 120px;
+    background-color: rgb(240, 237, 230);
+
 }
 
 #projects h2 {
@@ -180,12 +275,6 @@ html {
     margin-bottom: 25px;
 }
 
-.project-list {
-    display: flex;
-    overflow-x: scroll;
-    scrollbar-width: none;
-    gap: 25px;
-}
 
 .project-item {
     background-color: white;
@@ -200,7 +289,6 @@ html {
     transition: all 0.3s ease;
     flex: 1 1 375px; 
     min-width: 375px;
-    height: 250px;
 }
 
 .project-item h3 {
@@ -215,13 +303,41 @@ html {
     background-color: transparent;
 }
 
-.project-list {
-    /* ... */
-    padding: 15px; /* 讓陰影效果不會被截斷 */
-    margin: -15px;
+/* 預設只顯示 3 行 */
+.project-item .content p:not(.meta) {
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    transition: all 0.3s ease;
 }
 
+/* 滑鼠移上 .project-item → 顯示完整內容 */
+.project-item:hover .content p:not(.meta) {
+    -webkit-line-clamp: unset;
+    max-height: 2000px;
+}
 
+.project-list {
+    display: flex;
+    overflow-x: scroll;
+    scrollbar-width: none;
+    gap: 25px;
+
+    padding: 15px;
+    margin: -15px; /* 避免卡片陰影被切 */
+}
+
+.project-list::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 60px;
+    height: 100%;
+    background: linear-gradient(to left, rgb(240, 237, 230), transparent);
+    pointer-events: none;
+}
 
 /* Control hovered card */
 .project-list .project-item:hover {
@@ -254,21 +370,134 @@ html {
     margin-top: auto; /* 對齊底部 */
 }
 
-#articles h2 {
+#papers h2 {
     font-size: 50px;
     margin-bottom: 25px;
 }
 
+.paper-list {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  margin-top: 40px;
+}
+
+.paper-card {
+  background: white;
+  padding: 12px 28px 14px 28px;
+  border-radius: 14px;
+  border-left: 6px solid rgb(108, 80, 29);
+  box-shadow: 0 4px 10px rgba(108, 80, 29, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  position: relative;
+
+  /* 新增這三行，讓內容在卡片裡垂直置中 */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Hover 浮起效果 */
+.paper-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+/* 標題、資訊排版 */
+.paper-header .paper-year {
+  font-size: 15px;
+  color: #666;
+  font-weight: 600;
+}
+
+.paper-title {
+  font-size: 22px;
+  margin-bottom: 4px;
+  margin-top: 2px;
+  line-height: 1.5;
+}
+
+.paper-skills {
+  font-size: 15px;
+  color: #777;
+  margin-bottom: 4px;
+}
+
+.paper-abstract {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.45s ease, opacity 0.45s ease;
+  line-height: 1.8;
+  color: #444;
+  margin-bottom: 0;           /* 收起時不要留空白 */
+}
+
+.paper-card.expanded .paper-abstract {
+  max-height: 600px;
+  opacity: 1;
+  margin-bottom: 12px;        /* 展開時再加底部間距 */
+}
+
+
+.paper-link {
+  display: none;              /* 收起時不佔版面 */
+  margin-top: 5px;
+  color: rgb(108, 80, 29);
+  font-weight: bold;
+}
+
+.paper-card.expanded .paper-link {
+  display: inline-block;      /* 展開時才出現 */
+}
+
+.paper-card::after {
+    content: "+";
+    position: absolute;
+    bottom: 14px;   /* 調整距底距右的位置 */
+    right: 18px;
+    transform: none; /* 移除原本的置中位移 */
+
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background-color: rgba(108, 80, 29, 0.12); 
+    color: rgb(108, 80, 29);
+    font-size: 18px;
+    font-weight: bold;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: transform 0.25s ease,
+                opacity 0.25s ease,
+                background-color 0.25s ease;
+    opacity: 0.9;
+}
+
+.paper-card.expanded::after {
+    content: "-";
+    opacity: 0.8;
+    background-color: rgba(108, 80, 29, 0.12);
+}
+
 #contact {
     padding: 80px;
+    background-color: rgb(240, 237, 230);
     display: flex;
-    justify-content: center;
+    flex-direction: column;   /* ⬅ 讓內容上下排列 */
 }
 
 #contact h2 {
     font-size: 50px;
-    margin-bottom: 10px;
 }
+
+#contact p {
+    font-size: 18px;
+}
+
 
 .social-links {
     display: flex;
@@ -298,11 +527,33 @@ html {
 }
 
 
+.social-icon img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
 .contact-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* 左右兩欄 */
+    gap: 20px 30px;                   /* 上下 20px、左右 30px */
+    max-width: 900px;                 /* 表單變大一點較漂亮 */
+    width: 100%;
+}
+
+/* 左邊欄：上下排列 name + email */
+.form-left {
     display: flex;
     flex-direction: column;
     gap: 20px;
-    max-width: 600px;
+}
+
+/* 右邊欄：訊息區填滿整欄 */
+.form-right textarea {
+    width: 100%;
+    height: 50%;
+    min-height: 180px;                 /* 固定初始高度 */
+    resize: vertical;                  /* 使用者可調上下 */
 }
 
 .contact-form input,
@@ -335,16 +586,25 @@ html {
     border: none;
     border-radius: 10px;
     padding: 15px 20px;
-    margin-top: 10px;
     font-size: 16px;
     cursor: pointer;
     transition: all 0.3s ease;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
 }
 
 .contact-form button:hover {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
     transform: translateY(-2px);
+}
+
+.contact-wrapper {
+    max-width: 1000px;  
+    width: 100%;
+    margin: 0 auto;      /* ⬅ 讓整塊水平置中 */
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
 }
 
 .typewriter-container {
@@ -388,22 +648,48 @@ html {
     cursor: pointer;
 }
 
-#home,
-#projects,
-#contact,
-#articles,
 .fade-in-section {
     opacity: 0;
     transform: translateY(50px);
     transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-#home.visible,
-#about.visible,
-#projects.visible,
-#articles.visible,
-#contact.visible,
 .fade-in-section.visible {
     opacity: 1;
     transform: translateY(0);
 }
+
+footer {
+    background-color:white;
+    padding: 30px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.social-links {
+    display: flex;
+    gap: 20px;
+}
+
+.social-links .social-icon {
+    width: 50px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: black;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-links .social-icon:hover {
+    transform: translateY(-3px);
+}
+
+.social-links svg {
+    width: 24px;
+    height: 24px;
+}
+
