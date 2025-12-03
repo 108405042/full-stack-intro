@@ -211,16 +211,6 @@ document.querySelectorAll(".paper-card").forEach((card) => {
   });
 });
 
-// Project cards expand/collapse (mobile only)
-document.querySelectorAll(".project-item").forEach((item) => {
-  item.addEventListener("click", function (event) {
-    // 避免桌機 hover 狀態下造成判定問題
-    if (window.innerWidth <= 768) {
-      this.classList.toggle("expanded");
-    }
-  });
-});
-
 // Start the typewriter effect
 typeWriter();
 renderProjects(projects);

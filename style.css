@@ -79,6 +79,12 @@ html {
     animation: bgBreathing 4s ease-in-out infinite;
 }
 
+@keyframes bgBreathing {
+    0%   { background-color: rgb(240, 237, 230); }
+    50%  { background-color: rgb(210, 200, 185); } 
+    100% { background-color: rgb(240, 237, 230); }
+}
+
 
 #home h1 {
     font-size: 75px;
@@ -88,6 +94,8 @@ html {
 #home p {
     font-size: 25px;
 }
+
+
 
 #about {
     padding: 120px;
@@ -181,17 +189,17 @@ html {
   background: white;
   box-shadow: 0 4px 10px rgba(0,0,0,0.07);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
-  position: relative;  /* 讓偽元素定位用 */
+  position: relative; 
   cursor: pointer;
 }
 
 
-/* Timeline 圓圈 + / -（移到左側） */
+/* Timeline 圓圈 */
 .timeline-cards .card::after {
     content: "＋";
     position: absolute;
     top: 50%;
-    left: -40px; /* 讓圓圈半疊在咖啡色邊線旁邊 */
+    left: -40px;
     transform: translateY(-50%);
 
     width: 26px;
@@ -256,7 +264,7 @@ html {
 
 .card-header .date {
     font-weight: bold;
-    white-space: nowrap; /* 避免換行 */
+    white-space: nowrap;
 }
 
 .papers {
@@ -282,11 +290,10 @@ html {
     background-color: white;
     border-radius: 16px;
     padding: 35px;
-    cursor: pointer; /* 滑鼠移上去變成手指 */
+    cursor: pointer; 
     display: flex;
     flex-direction: column;
     min-height: 250px;
-    /* 加上陰影，向下 4px、模糊 6px、10% 透明度的黑色 */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
     flex: 1 1 375px; 
@@ -305,7 +312,6 @@ html {
     background-color: transparent;
 }
 
-/* 預設只顯示 3 行 */
 .project-item .content p:not(.meta) {
     display: -webkit-box;
     -webkit-line-clamp: 5;
@@ -314,7 +320,6 @@ html {
     transition: all 0.3s ease;
 }
 
-/* 滑鼠移上 .project-item → 顯示完整內容 */
 .project-item:hover .content p:not(.meta) {
     -webkit-line-clamp: unset;
     max-height: 2000px;
@@ -327,7 +332,7 @@ html {
     gap: 25px;
 
     padding: 15px;
-    margin: -15px; /* 避免卡片陰影被切 */
+    margin: -15px; 
 }
 
 .project-list::after {
@@ -365,11 +370,11 @@ html {
 
 .project-item:hover {
     box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
-    transform: translateY(-3px); /* 往上移動 */
+    transform: translateY(-3px); 
 }
 
 .project-item p:last-child {
-    margin-top: auto; /* 對齊底部 */
+    margin-top: auto; 
 }
 
 #papers h2 {
@@ -393,8 +398,6 @@ html {
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
   position: relative;
-
-  /* 新增這三行，讓內容在卡片裡垂直置中 */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -455,12 +458,12 @@ html {
     transition: 
         max-height 0.7s ease,
         opacity 0.7s ease,
-        margin-top 0.7s ease;  /* 避免突然跳動 */
+        margin-top 0.7s ease;  
 }
 
 .paper-card.expanded .paper-link {
   opacity: 1;
-  max-height: 50px; /* 足夠容納超連結高度 */
+  max-height: 50px;
 }
 
 .paper-card::after {
@@ -498,7 +501,7 @@ html {
     padding: 80px;
     background-color: rgb(240, 237, 230);
     display: flex;
-    flex-direction: column;   /* ⬅ 讓內容上下排列 */
+    flex-direction: column; 
 }
 
 #contact h2 {
@@ -546,9 +549,9 @@ html {
 
 .contact-form {
     display: grid;
-    grid-template-columns: 1fr 1fr;  /* 左右兩欄 */
-    gap: 20px 30px;                   /* 上下 20px、左右 30px */
-    max-width: 900px;                 /* 表單變大一點較漂亮 */
+    grid-template-columns: 1fr 1fr;  
+    gap: 20px 30px;                 
+    max-width: 900px;          
     width: 100%;
 }
 
@@ -563,8 +566,8 @@ html {
 .form-right textarea {
     width: 100%;
     height: 50%;
-    min-height: 180px;                 /* 固定初始高度 */
-    resize: vertical;                  /* 使用者可調上下 */
+    min-height: 180px;          
+    resize: vertical;               
 }
 
 .contact-form input,
@@ -612,7 +615,7 @@ html {
 .contact-wrapper {
     max-width: 1000px;  
     width: 100%;
-    margin: 0 auto;      /* ⬅ 讓整塊水平置中 */
+    margin: 0 auto;  
     display: flex;
     flex-direction: column;
     gap: 40px;
@@ -726,10 +729,5 @@ footer {
 .timeline-cards .card:not(.expanded)::after,
 .paper-card:not(.expanded)::after {
     animation: rotateUp 0.7s ease forwards;
-}
-@keyframes bgBreathing {
-    0%   { background-color: rgb(240, 237, 230); }
-    50%  { background-color: rgb(210, 200, 185); } 
-    100% { background-color: rgb(240, 237, 230); }
 }
 
